@@ -210,7 +210,7 @@
   <div id="scrollProgress"></div>
 
   <!-- Top Announcement Strip -->
-  <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+  <div class="hidden sm:block bg-navy-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-saffron-500/20 text-saffron-500 border border-saffron-500/30">
@@ -228,82 +228,46 @@
       </div>
     </div>
   </div>
-
-  <!-- Sticky Navigation Header -->
+  <!-- Sticky Navigation Header (Clean & Minimal) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Official VedIIT Logo + Powered by Magnitude Academy Link -->
-      <div class="flex items-center gap-2.5 sm:gap-3.5">
-        <a href="#" class="flex items-center gap-2.5 group" aria-label="VedIIT Home">
-          <div class="h-11 sm:h-13 px-2 py-1 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center group-hover:border-saffron-300 transition">
-            <img
-              src="logo.png"
-              alt="VedIIT — Learn, Prepare, Excel — For JEE & Beyond"
-              class="h-9 sm:h-11 w-auto object-contain"
-              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-            />
-            <div class="hidden w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center text-white font-display font-extrabold text-lg">
-              V<span class="text-saffron-500">I</span>
-            </div>
-          </div>
-          <div class="hidden xs:block sm:block">
-            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-navy-900 block leading-none">
-              Ved<span class="text-saffron-600">IIT</span>
-            </span>
-            <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide block mt-0.5">
-              Learn • Prepare • Excel
-            </span>
-          </div>
-        </a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Official VedIIT Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0" aria-label="VedIIT Home">
+        <img
+          src="logo.png"
+          alt="VedIIT — Learn, Prepare, Excel"
+          class="h-10 w-auto object-contain"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center text-white font-display font-extrabold text-lg">
+          V<span class="text-saffron-500">I</span>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-extrabold text-lg tracking-tight text-navy-900 block leading-none">
+            Ved<span class="text-saffron-600">IIT</span>
+          </span>
+          <span class="text-[10px] font-semibold text-slate-500 tracking-wide block mt-0.5">
+            Pratap Nagar, Jaipur
+          </span>
+        </div>
+      </a>
 
-        <a
-          href="https://magnitudeacademy.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-navy-900/5 hover:bg-saffron-50 border border-navy-900/15 hover:border-saffron-300 text-navy-900 hover:text-saffron-700 text-[11px] sm:text-xs font-semibold transition"
-          title="Visit Magnitude Academy Official Website"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-saffron-500"></span>
-          <span>Powered by <strong class="underline decoration-saffron-500/60 underline-offset-2">Magnitude Academy</strong></span>
-          <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-        </a>
-      </div>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+      <!-- Minimal Desktop Nav Links (4 items) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
         <a href="#programs" class="hover:text-saffron-600 transition">Programs</a>
-        <a href="#faculty" class="hover:text-saffron-600 transition">Expert Faculty</a>
+        <a href="#faculty" class="hover:text-saffron-600 transition">Faculty</a>
         <a href="#results" class="hover:text-saffron-600 transition">Results</a>
-        <a href="#methodology" class="hover:text-saffron-600 transition">Pedagogy</a>
-        <a href="#testimonials" class="hover:text-saffron-600 transition">Testimonials</a>
-        <a
-          href="https://magnitudeacademy.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-saffron-600 hover:text-saffron-700 inline-flex items-center gap-1 transition"
-        >
-          <span>Online Courses &amp; Tests</span>
-          <span aria-hidden="true" class="text-xs">&nearr;</span>
-        </a>
+        <a href="#faq" class="hover:text-saffron-600 transition">FAQ</a>
       </nav>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
-        <a
-          href="tel:+919024233390"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition"
-        >
-          <svg class="w-4 h-4 text-saffron-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-          <span>9024233390</span>
-        </a>
-        <a
-          href="#admission-form"
-          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-saffron-600 hover:bg-saffron-700 shadow-sm shadow-saffron-600/20 transition"
-        >
-          <span>Book Free Demo</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-        </a>
-      </div>
+      <!-- Single Primary Action Button -->
+      <a
+        href="#admission-form"
+        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-saffron-600 hover:bg-saffron-700 shadow-sm shadow-saffron-600/20 transition shrink-0"
+      >
+        <span>Book Free Demo</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
     </div>
   </header>
 
@@ -368,7 +332,7 @@
         </div>
 
         <!-- Right Lead Capture Card (Syncs directly to Google Spreadsheet) -->
-        <div id="admission-form" class="lg:col-span-5 float-slow">
+        <div id="admission-form" class="lg:col-span-5">
           <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 relative">
             <div class="flex items-center justify-between gap-2 mb-4">
               <div>
@@ -510,7 +474,7 @@
   </section>
 
   <!-- Academic Programs Section -->
-  <section id="programs" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+  <section id="programs" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Structured Offline Classroom Courses</span>
@@ -678,7 +642,7 @@
   </section>
 
   <!-- Expert Faculty Team -->
-  <section id="faculty" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/70">
+  <section id="faculty" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Magnitude Academy Core Mentors</span>
@@ -887,7 +851,7 @@
   </section>
 
   <!-- Past Results & IIT Selections Section -->
-  <section id="results" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+  <section id="results" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
@@ -1190,7 +1154,7 @@
   </section>
 
   <!-- Teaching Methodology Section -->
-  <section id="methodology" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/70">
+  <section id="methodology" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">The VedIIT Offline Advantage</span>
@@ -1231,7 +1195,7 @@
   </section>
 
   <!-- Student & Parent Testimonials Section -->
-  <section id="testimonials" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+  <section id="testimonials" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Parent &amp; Student Voices</span>
