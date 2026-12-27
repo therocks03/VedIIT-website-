@@ -1919,13 +1919,36 @@
       }
     })();
   </script>
-  <!-- Quick Announcement Uploader (Visible only via #admin) -->
+  <!-- Quick Announcement Uploader (Protected by Supabase Auth via #admin) -->
   <div id="supaAnnouncementPanel" class="hidden fixed bottom-20 right-5 z-[9990] w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 text-slate-800">
     <div class="flex items-center justify-between mb-3">
-      <h3 class="font-display font-bold text-sm text-navy-900">Publish Daily Announcement</h3>
+      <h3 class="font-display font-bold text-sm text-navy-900">VedIIT Admin — Daily Banner</h3>
       <button onclick="document.getElementById('supaAnnouncementPanel').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
     </div>
-    <form id="supaAnnouncementForm" class="space-y-3 text-xs">
+
+    <!-- Step A: Admin Login Gate -->
+    <form id="supaAdminLoginForm" class="space-y-3 text-xs">
+      <p class="text-[11px] text-slate-500">Sign in with your Supabase admin account to publish or hide banners.</p>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-1">Admin Email</label>
+        <input id="adminEmailInput" type="email" required placeholder="you@vediit.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-1">Password</label>
+        <input id="adminPasswordInput" type="password" required placeholder="••••••••" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+      </div>
+      <button id="adminLoginBtn" type="submit" class="w-full py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold transition">
+        Sign In
+      </button>
+      <p id="adminLoginStatus" class="text-[11px] font-semibold hidden"></p>
+    </form>
+
+    <!-- Step B: Protected Uploader Form (Shown only when authenticated) -->
+    <form id="supaAnnouncementForm" class="hidden space-y-3 text-xs">
+      <div class="flex items-center justify-between pb-1 border-b border-slate-100">
+        <span id="adminUserBadge" class="text-[11px] font-semibold text-emerald-700 truncate max-w-[200px]"></span>
+        <button type="button" onclick="adminSignOut()" class="text-[11px] font-semibold text-slate-500 hover:text-red-600">Sign Out</button>
+      </div>
       <div>
         <label class="block font-semibold text-slate-600 mb-1">Headline *</label>
         <input id="annTitleInput" type="text" required placeholder="e.g., Revision Batch starts Jan 15 — 5 seats left" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
@@ -1954,9 +1977,54 @@
     (function() {
       const SUPA_URL = "YOUR_SUPABASE_URL";
       const SUPA_KEY = "YOUR_SUPABASE_ANON_KEY";
-      if (!window.supabase || SUPA_URL.includes("YOUR_SUPABASE")) return;
+      if (!window.supabase || SUPA_URL.includes("YOUR_SUPABASE") || SUPA_KEY.includes("PASTE_FULL")) return;
 
       const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+      const loginForm = document.getElementById("supaAdminLoginForm");
+      const uploadForm = document.getElementById("supaAnnouncementForm");
+      const userBadge = document.getElementById("adminUserBadge");
+
+      async function syncAuthUI() {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) {
+          loginForm.classList.add("hidden");
+          uploadForm.classList.remove("hidden");
+          userBadge.textContent = session.user.email || "Admin";
+        } else {
+          loginForm.classList.remove("hidden");
+          uploadForm.classList.add("hidden");
+          userBadge.textContent = "";
+        }
+      }
+
+      // Login handler
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("adminLoginBtn");
+        const status = document.getElementById("adminLoginStatus");
+        const email = document.getElementById("adminEmailInput").value.trim();
+        const password = document.getElementById("adminPasswordInput").value;
+
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        status.classList.add("hidden");
+
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          status.textContent = error.message || "Invalid login credentials.";
+          status.className = "text-[11px] font-semibold text-red-600";
+        } else {
+          loginForm.reset();
+          await syncAuthUI();
+        }
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      });
+
+      window.adminSignOut = async function() {
+        await sb.auth.signOut();
+        await syncAuthUI();
+      };
 
       // Load latest active announcement for all visitors
       async function loadLatestAnnouncement() {
@@ -1996,27 +2064,33 @@
         status.classList.remove("hidden", "text-red-600");
         status.classList.add("text-slate-600");
         status.textContent = "Hiding active banners...";
-        await sb.from("vediit_announcements").update({ is_active: false }).eq("is_active", true);
+        const { error } = await sb.from("vediit_announcements").update({ is_active: false }).eq("is_active", true);
+        if (error) {
+          status.textContent = "Error: " + error.message;
+          status.className = "text-[11px] font-semibold text-red-600";
+          return;
+        }
         document.getElementById("liveAnnouncementWrap").classList.add("hidden");
         status.textContent = "Banner hidden from public site.";
       };
 
-      // Show uploader panel when visiting #admin or pressing Ctrl+Shift+L
       function checkAdminHash() {
         if (window.location.hash === "#admin") {
           document.getElementById("supaAnnouncementPanel").classList.remove("hidden");
+          syncAuthUI();
         }
       }
       window.addEventListener("hashchange", checkAdminHash);
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") {
           document.getElementById("supaAnnouncementPanel").classList.toggle("hidden");
+          syncAuthUI();
         }
       });
       checkAdminHash();
 
       // Handle image upload + publish
-      document.getElementById("supaAnnouncementForm").addEventListener("submit", async (e) => {
+      uploadForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const btn = document.getElementById("annSubmitBtn");
         const status = document.getElementById("annStatusMsg");
@@ -2064,6 +2138,7 @@
         }
       });
 
+      syncAuthUI();
       loadLatestAnnouncement();
     })();
   </script>
