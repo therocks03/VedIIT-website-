@@ -858,14 +858,6 @@
           >
             JEE Adv. &amp; Main Ranks
           </button>
-          <button
-            type="button"
-            id="tab-2026"
-            onclick="switchResultTab('2026')"
-            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer"
-          >
-            2026 IIT Selections (25)
-          </button>
         </div>
       </div>
 
@@ -1046,13 +1038,6 @@
               </p>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <button
-                type="button"
-                onclick="switchResultTab('2026')"
-                class="px-4 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold transition cursor-pointer"
-              >
-                View All 25 IIT Selections &rarr;
-              </button>
               <a
                 href="https://www.magnitudeacademy.com/results"
                 target="_blank"
@@ -1063,43 +1048,6 @@
               </a>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: 2026 IIT Selections (25 Students Photo Grid) -->
-      <div id="panel-2026" class="hidden">
-        <!-- Hidden Source Image for 2026 IIT Selections Poster -->
-        <img
-          id="results2026SourcePoster"
-          src="Screenshot_2026-11-04-12-15-48-932_com.whatsapp.jpg"
-          alt="Selected in Various IITs - 2026"
-          class="hidden"
-          crossorigin="anonymous"
-        />
-
-        <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-850 rounded-3xl p-6 sm:p-8 border border-navy-850 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider">
-                Class of 2026 • IIT Selections
-              </span>
-              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-2">
-                Selected in Various IITs – 2026 (Subhash Nagar Branch)
-              </h3>
-            </div>
-            <a
-              href="https://www.magnitudeacademy.com/results"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-white transition"
-            >
-              <span>Official Magnitude Academy Results</span>
-              <span>&nearr;</span>
-            </a>
-          </div>
-
-          <!-- 25 Student Cards Dynamically Populated with Cropped Portraits -->
-          <div id="iit2026Grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
         </div>
       </div>
     </div>
@@ -1468,110 +1416,6 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1. 2026 IIT Selections Data & Portrait Cropper (25 Students)
-    // -------------------------------------------------------------------------
-    const IIT_2026_STUDENTS = [
-      { name: "Aakanksha Singh", iit: "IIT-Bombay" },
-      { name: "Yatharav Agarwal", iit: "IIT-Delhi" },
-      { name: "Chaitanya Natani", iit: "IIT-Delhi" },
-      { name: "Sumit Meharania", iit: "IIT-Delhi" },
-      { name: "Tanishka Godhwani", iit: "IIT-Delhi" },
-      { name: "Manvendra Meena", iit: "IIT-Delhi" },
-      { name: "Abhimanyu Singh", iit: "IIT-Varanasi" },
-      { name: "Naveen Mahala", iit: "IIT-Varanasi" },
-      { name: "Akshat Soni", iit: "IIT-Roorkee" },
-      { name: "Bhumija Dixit", iit: "IIT-Roorkee" },
-      { name: "Khushi Meena", iit: "IIT-Roorkee" },
-      { name: "Brahmjot S. Chopra", iit: "IIT-Kharagpur" },
-      { name: "Naveen Choudhary", iit: "IIT-Mandi" },
-      { name: "Aashvi Goyal", iit: "IIT-Indore" },
-      { name: "Khushi", iit: "IIT-Indore" },
-      { name: "Nitya Gupta", iit: "IIT-Indore" },
-      { name: "Jayshri Agarwal", iit: "IIT-Patna" },
-      { name: "Bhumika Choudhary", iit: "IIT-Jammu" },
-      { name: "Ayush Dobwal", iit: "IIT-Jammu" },
-      { name: "Madhyansh Soni", iit: "IIT-Jodhpur" },
-      { name: "Piyushi Garg", iit: "IIT-Jodhpur" },
-      { name: "Sanjay Rewad", iit: "IIT-Jodhpur" },
-      { name: "Naman Kumar Yadav", iit: "IIT-Jodhpur" },
-      { name: "Nikita Choudhary", iit: "IIT-Jodhpur" },
-      { name: "Vinay Kumar Dahiya", iit: "IIT-Jodhpur" }
-    ];
-
-    function build2026IITGrid() {
-      const grid = document.getElementById("iit2026Grid");
-      if (!grid) return;
-
-      grid.innerHTML = IIT_2026_STUDENTS.map((s, idx) => {
-        const initials = s.name
-          .split(" ")
-          .slice(0, 2)
-          .map((p) => p[0])
-          .join("");
-        return `
-          <div class="bg-white rounded-2xl p-3 text-center shadow-md border border-white/20 flex flex-col items-center">
-            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-100 overflow-hidden mb-2.5 border border-slate-200 flex items-center justify-center">
-              <canvas id="topper2026-${idx}" width="160" height="160" class="w-full h-full object-cover hidden"></canvas>
-              <span id="topper2026-fb-${idx}" class="font-display font-extrabold text-lg text-navy-900">${initials}</span>
-            </div>
-            <div class="font-display font-bold text-xs sm:text-sm text-navy-900 leading-tight">${s.name}</div>
-            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-navy-950 font-extrabold text-[10px] sm:text-[11px]">
-              ${s.iit}
-            </span>
-          </div>
-        `;
-      }).join("");
-
-      const img = document.getElementById("results2026SourcePoster");
-      if (!img) return;
-
-      const renderToppers = () => {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        if (!w || !h) return;
-
-        const startX = 0.055;
-        const colStep = 0.184;
-        const boxW = 0.148;
-
-        const startY = 0.286;
-        const rowStep = 0.1045;
-        const boxH = 0.072;
-
-        IIT_2026_STUDENTS.forEach((_, idx) => {
-          const row = Math.floor(idx / 5);
-          const col = idx % 5;
-          const canvas = document.getElementById(`topper2026-${idx}`);
-          const fb = document.getElementById(`topper2026-fb-${idx}`);
-          if (!canvas) return;
-          try {
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(
-              img,
-              w * (startX + col * colStep),
-              h * (startY + row * rowStep),
-              w * boxW,
-              h * boxH,
-              0,
-              0,
-              canvas.width,
-              canvas.height
-            );
-            canvas.classList.remove("hidden");
-            if (fb) fb.classList.add("hidden");
-          } catch (e) {
-            // Keep initials fallback
-          }
-        });
-      };
-
-      if (img.complete && img.naturalWidth > 0) {
-        renderToppers();
-      } else {
-        img.addEventListener("load", renderToppers);
-      }
-    }
-
     function switchResultTab(tab) {
       const tabRanks = document.getElementById("tab-ranks");
       const tab2026 = document.getElementById("tab-2026");
@@ -1809,7 +1653,6 @@
 
     // Initialize on load
     window.addEventListener("DOMContentLoaded", () => {
-      build2026IITGrid();
       if (window.location.hash === "#admin") {
         openAdminModal();
       }
