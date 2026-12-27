@@ -92,6 +92,44 @@
       background-size: cover;
       background-position: center;
     }
+    /* Scroll progress bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #F97316, #FACC15);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle hero float */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Respect reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .float-slow { animation: none; }
+    }
   </style>
     <!-- Local SEO Schema: VedIIT Jaipur (Pratap Nagar / Sanganer) -->
   <script type="application/ld+json">
@@ -169,6 +207,7 @@
   </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white">
+  <div id="scrollProgress"></div>
 
   <!-- Top Announcement Strip -->
   <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
@@ -329,7 +368,7 @@
         </div>
 
         <!-- Right Lead Capture Card (Syncs directly to Google Spreadsheet) -->
-        <div id="admission-form" class="lg:col-span-5">
+        <div id="admission-form" class="lg:col-span-5 float-slow">
           <div class="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 relative">
             <div class="flex items-center justify-between gap-2 mb-4">
               <div>
@@ -1752,6 +1791,39 @@
     window.addEventListener("DOMContentLoaded", () => {
       if (window.location.hash === "#admin") {
         openAdminModal();
+      }
+    });
+  </script>
+  <!-- Scroll Reveal & Progress Bar Animations -->
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      // Top saffron reading-progress bar
+      const bar = document.getElementById("scrollProgress");
+      if (bar) {
+        window.addEventListener("scroll", () => {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }, { passive: true });
+      }
+
+      // Fade-up reveal for major sections and cards
+      const targets = document.querySelectorAll("section:not(:first-of-type), .card-hover");
+      targets.forEach((el) => el.classList.add("reveal"));
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add("visible"));
       }
     });
   </script>
