@@ -1393,9 +1393,9 @@
           <a href="https://wa.me/919024233390?text=Hello%20VedIIT%2C%20I%20would%20like%20to%20discuss%20a%20School%20Integrated%20Program%20(SIP)%20tie-up." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm text-center transition">
             Discuss SIP Tie-Up &rarr;
           </a>
-          <a href="#admission-form" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm text-center border border-white/20 transition">
+          <button type="button" onclick="openSipModal()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm text-center border border-white/20 transition">
             Request Proposal
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -2328,6 +2328,138 @@
 
       syncAuthUI();
       loadHeroSlides();
+    })();
+  </script>
+  <!-- Dedicated School Integrated Program (SIP) Proposal Modal -->
+  <div id="sipProposalModal" class="hidden fixed inset-0 z-[99995] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSipModal()">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden text-slate-800">
+      <div class="bg-navy-900 px-6 py-4 text-white flex items-start justify-between">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-saffron-400">For Schools &amp; Principals</span>
+          <h3 class="font-display font-bold text-lg leading-tight mt-0.5">Request SIP Proposal</h3>
+        </div>
+        <button type="button" onclick="closeSipModal()" class="text-slate-300 hover:text-white text-2xl leading-none" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="sipProposalForm" class="p-6 space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">School Name *</label>
+          <input id="sipSchoolName" type="text" required placeholder="e.g., Ryan International School" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Contact Person *</label>
+            <input id="sipContactPerson" type="text" required placeholder="Principal / Coordinator" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Phone Number *</label>
+            <input id="sipPhone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">City / Area *</label>
+            <input id="sipCity" type="text" required placeholder="e.g., Pratap Nagar, Jaipur" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Classes (Optional)</label>
+            <select id="sipClasses" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500 bg-white">
+              <option value="Classes IX - XII">Classes IX – XII</option>
+              <option value="Classes XI - XII (JEE/NEET)">Classes XI – XII (JEE/NEET)</option>
+              <option value="Classes IX - X (Foundation)">Classes IX – X (Foundation)</option>
+              <option value="Custom / Full School">Custom / Full School</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Approx. Students / Message (Optional)</label>
+          <textarea id="sipMessage" rows="2" placeholder="e.g., ~60 students in Class XI PCM, looking for 2027-28 tie-up" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500"></textarea>
+        </div>
+
+        <button id="sipSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm transition">
+          Submit Proposal Request &rarr;
+        </button>
+
+        <div id="sipSuccessBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-emerald-800 space-y-2">
+          <p class="font-semibold">Thank you! Your SIP proposal request has been recorded.</p>
+          <a id="sipWaFollowup" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+            Send Directly on WhatsApp (Fastest)
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script id="sip-modal-script">
+    (function() {
+      window.openSipModal = function() {
+        var m = document.getElementById("sipProposalModal");
+        if (m) m.classList.remove("hidden");
+      };
+      window.closeSipModal = function() {
+        var m = document.getElementById("sipProposalModal");
+        if (m) m.classList.add("hidden");
+      };
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") window.closeSipModal();
+      });
+
+      var form = document.getElementById("sipProposalForm");
+      if (!form) return;
+
+      form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        var btn = document.getElementById("sipSubmitBtn");
+        var successBox = document.getElementById("sipSuccessBox");
+        var waLink = document.getElementById("sipWaFollowup");
+
+        var school = document.getElementById("sipSchoolName").value.trim();
+        var person = document.getElementById("sipContactPerson").value.trim();
+        var phone = document.getElementById("sipPhone").value.trim();
+        var city = document.getElementById("sipCity").value.trim();
+        var classes = document.getElementById("sipClasses").value;
+        var msg = document.getElementById("sipMessage").value.trim();
+
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+
+        // Send to existing Google Sheets webhook if configured in localStorage or inline page config
+        var webhookUrl = localStorage.getItem("vediit_sheet_webhook") || localStorage.getItem("vediitWebhookUrl") || "";
+        if (webhookUrl && webhookUrl.startsWith("https://script.google.com/")) {
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: person + " (" + school + ")",
+                phone: phone,
+                className: "SIP: " + classes,
+                program: "School Integrated Program (SIP)",
+                school: school + " — " + city,
+                message: msg,
+                source: "vediit.com/#sip"
+              })
+            });
+          } catch (_) {}
+        }
+
+        // Prepare instant pre-filled WhatsApp handoff to 9024233390
+        var waText =
+          "Hello VedIIT, we would like a School Integrated Program (SIP) proposal.\n" +
+          "School: " + school + "\n" +
+          "City/Area: " + city + "\n" +
+          "Contact: " + person + "\n" +
+          "Phone: " + phone + "\n" +
+          "Classes: " + classes +
+          (msg ? "\nDetails: " + msg : "");
+        waLink.href = "https://wa.me/919024233390?text=" + encodeURIComponent(waText);
+
+        successBox.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Submit Another Request";
+        form.reset();
+      });
     })();
   </script>
 </body>
