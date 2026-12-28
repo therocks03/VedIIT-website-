@@ -1932,14 +1932,14 @@
     })();
   </script>
   <!-- Quick Announcement Uploader (Protected by Supabase Auth via #admin) -->
-  <div id="supaAnnouncementPanel" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[99999] w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border-2 border-saffron-500 p-5 text-slate-800">
+  <div id="supaAnnouncementPanel" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[99999] w-[92vw] max-w-md max-h-[88vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border-2 border-saffron-500 p-5 text-slate-800">
     <div class="flex items-center justify-between mb-3">
       <h3 class="font-display font-bold text-sm text-navy-900">VedIIT Admin — Hero Slider (Up to 3)</h3>
       <button onclick="document.getElementById('supaAnnouncementPanel').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
     </div>
 
     <form id="supaAdminLoginForm" class="space-y-3 text-xs">
-      <p class="text-[11px] text-slate-500">Sign in with your Supabase admin account to publish or hide hero slides.</p>
+      <p class="text-[11px] text-slate-500">Sign in with your Supabase admin account to publish, edit, or hide hero slides.</p>
       <div>
         <label class="block font-semibold text-slate-600 mb-1">Admin Email</label>
         <input id="adminEmailInput" type="email" required placeholder="you@vediit.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
@@ -1954,33 +1954,52 @@
       <p id="adminLoginStatus" class="text-[11px] font-semibold hidden"></p>
     </form>
 
-    <form id="supaAnnouncementForm" class="hidden space-y-3 text-xs">
+    <div id="supaAdminWorkspace" class="hidden space-y-4 text-xs">
       <div class="flex items-center justify-between pb-1 border-b border-slate-100">
-        <span id="adminUserBadge" class="text-[11px] font-semibold text-emerald-700 truncate max-w-[200px]"></span>
+        <span id="adminUserBadge" class="text-[11px] font-semibold text-emerald-700 truncate max-w-[240px]"></span>
         <button type="button" onclick="adminSignOut()" class="text-[11px] font-semibold text-slate-500 hover:text-red-600">Sign Out</button>
       </div>
-      <div>
-        <label class="block font-semibold text-slate-600 mb-1">Headline *</label>
-        <input id="annTitleInput" type="text" required placeholder="e.g., JEE Rank Booster starts Feb 1 — Apply Now" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+
+      <!-- Add / Edit Form -->
+      <form id="supaAnnouncementForm" class="space-y-3">
+        <input type="hidden" id="annEditId" value="" />
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Headline *</label>
+          <input id="annTitleInput" type="text" required placeholder="e.g., JEE Rank Booster starts Feb 1 — Apply Now" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Slide Image <span id="annImageHint" class="font-normal text-slate-400">(recommended wide banner)</span></label>
+          <input id="annImageInput" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-navy-900 file:text-white file:font-semibold hover:file:bg-navy-800" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Button Link (optional)</label>
+          <input id="annLinkInput" type="url" placeholder="https://vediit.com/#admission-form" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="annSubmitBtn" type="submit" class="flex-1 py-2 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-bold transition">
+            Add Slide
+          </button>
+          <button id="annCancelEditBtn" type="button" onclick="cancelSlideEdit()" class="hidden px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition">
+            Cancel
+          </button>
+          <button type="button" onclick="deactivateAnnouncements()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+            Hide All
+          </button>
+        </div>
+        <p id="annStatusMsg" class="text-[11px] font-semibold hidden"></p>
+      </form>
+
+      <!-- Existing Slides Manager -->
+      <div class="pt-3 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="font-bold text-slate-700">Published Slides (Latest 6)</h4>
+          <button type="button" onclick="loadAdminSlidesList()" class="text-[11px] text-saffron-600 hover:underline font-semibold">Refresh</button>
+        </div>
+        <div id="adminSlidesList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+          <p class="text-[11px] text-slate-400">Loading slides...</p>
+        </div>
       </div>
-      <div>
-        <label class="block font-semibold text-slate-600 mb-1">Slide Image (recommended 16:5 / wide banner)</label>
-        <input id="annImageInput" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-navy-900 file:text-white file:font-semibold hover:file:bg-navy-800" />
-      </div>
-      <div>
-        <label class="block font-semibold text-slate-600 mb-1">Button Link (optional)</label>
-        <input id="annLinkInput" type="url" placeholder="https://vediit.com/#admission-form" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-saffron-500" />
-      </div>
-      <div class="flex items-center gap-2 pt-1">
-        <button id="annSubmitBtn" type="submit" class="flex-1 py-2 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white font-bold transition">
-          Add Slide
-        </button>
-        <button type="button" onclick="deactivateAnnouncements()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
-          Hide All
-        </button>
-      </div>
-      <p id="annStatusMsg" class="text-[11px] font-semibold hidden"></p>
-    </form>
+    </div>
   </div>
 
   <script>
@@ -1991,12 +2010,18 @@
 
       const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
       const loginForm = document.getElementById("supaAdminLoginForm");
+      const workspace = document.getElementById("supaAdminWorkspace");
       const uploadForm = document.getElementById("supaAnnouncementForm");
       const userBadge = document.getElementById("adminUserBadge");
 
       let slideIndex = 0;
       let slideCount = 0;
       let slideTimer = null;
+      let cachedSlides = [];
+
+      function esc(str) {
+        return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
 
       function updateSliderUI() {
         const track = document.getElementById("heroSliderTrack");
@@ -2031,11 +2056,12 @@
         const { data: { session } } = await sb.auth.getSession();
         if (session && session.user) {
           loginForm.classList.add("hidden");
-          uploadForm.classList.remove("hidden");
+          workspace.classList.remove("hidden");
           userBadge.textContent = session.user.email || "Admin";
+          loadAdminSlidesList();
         } else {
           loginForm.classList.remove("hidden");
-          uploadForm.classList.add("hidden");
+          workspace.classList.add("hidden");
           userBadge.textContent = "";
         }
       }
@@ -2060,7 +2086,82 @@
 
       window.adminSignOut = async function() {
         await sb.auth.signOut();
+        cancelSlideEdit();
         await syncAuthUI();
+      };
+
+      window.loadAdminSlidesList = async function() {
+        const listEl = document.getElementById("adminSlidesList");
+        if (!listEl) return;
+        const { data, error } = await sb
+          .from("vediit_announcements")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(6);
+
+        if (error) {
+          listEl.innerHTML = '<p class="text-[11px] text-red-600">Failed to load: ' + esc(error.message) + '</p>';
+          return;
+        }
+        cachedSlides = data || [];
+        if (!cachedSlides.length) {
+          listEl.innerHTML = '<p class="text-[11px] text-slate-400">No slides published yet.</p>';
+          return;
+        }
+        listEl.innerHTML = cachedSlides.map((s) => {
+          const badge = s.is_active
+            ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">Live</span>'
+            : '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">Hidden</span>';
+          const thumb = s.image_url
+            ? '<img src="' + esc(s.image_url) + '" class="w-10 h-10 rounded object-cover shrink-0 border border-slate-200" />'
+            : '<div class="w-10 h-10 rounded bg-navy-900 shrink-0"></div>';
+          return '<div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200">' +
+            thumb +
+            '<div class="min-w-0 flex-1">' +
+              '<p class="text-[11px] font-semibold text-slate-800 truncate">' + esc(s.title) + '</p>' +
+              '<div class="mt-0.5">' + badge + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              '<button type="button" onclick="editSlideById(\'' + s.id + '\')" class="px-2 py-1 rounded bg-navy-900 hover:bg-navy-800 text-white text-[10px] font-bold">Edit</button>' +
+              '<button type="button" onclick="toggleSlideActive(\'' + s.id + '\', ' + (!s.is_active) + ')" class="px-2 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 text-[10px] font-bold">' + (s.is_active ? 'Hide' : 'Show') + '</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      };
+
+      window.editSlideById = function(id) {
+        const s = cachedSlides.find((x) => x.id === id);
+        if (!s) return;
+        document.getElementById("annEditId").value = s.id;
+        document.getElementById("annTitleInput").value = s.title || "";
+        document.getElementById("annLinkInput").value = s.link_url || "";
+        document.getElementById("annImageInput").value = "";
+        document.getElementById("annImageHint").textContent = "(leave empty to keep current image)";
+        document.getElementById("annSubmitBtn").textContent = "Save Changes";
+        document.getElementById("annCancelEditBtn").classList.remove("hidden");
+        document.getElementById("annTitleInput").focus();
+      };
+
+      window.cancelSlideEdit = function() {
+        document.getElementById("annEditId").value = "";
+        uploadForm.reset();
+        document.getElementById("annImageHint").textContent = "(recommended wide banner)";
+        document.getElementById("annSubmitBtn").textContent = "Add Slide";
+        document.getElementById("annCancelEditBtn").classList.add("hidden");
+      };
+
+      window.toggleSlideActive = async function(id, makeActive) {
+        const status = document.getElementById("annStatusMsg");
+        const { error } = await sb.from("vediit_announcements").update({ is_active: makeActive }).eq("id", id);
+        if (error) {
+          status.textContent = "Error: " + error.message;
+          status.className = "text-[11px] font-semibold text-red-600";
+          return;
+        }
+        status.textContent = makeActive ? "Slide restored to live carousel." : "Slide hidden.";
+        status.className = "text-[11px] font-semibold text-emerald-600";
+        await loadAdminSlidesList();
+        await loadHeroSlides();
       };
 
       async function loadHeroSlides() {
@@ -2082,12 +2183,12 @@
         slideCount = data.length;
         slideIndex = 0;
         track.innerHTML = data.map((ann) => {
-          const safeTitle = (ann.title || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const safeTitle = esc(ann.title);
           const imgHtml = ann.image_url
-            ? '<img src="' + ann.image_url + '" alt="' + safeTitle + '" class="w-full h-44 sm:h-60 object-cover" />'
+            ? '<img src="' + esc(ann.image_url) + '" alt="' + safeTitle + '" class="w-full h-44 sm:h-60 object-cover" />'
             : '<div class="w-full h-36 sm:h-48 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900"></div>';
           const btnHtml = ann.link_url
-            ? '<a href="' + ann.link_url + '" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex px-3.5 py-1.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold transition">View Details &rarr;</a>'
+            ? '<a href="' + esc(ann.link_url) + '" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex px-3.5 py-1.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold transition">View Details &rarr;</a>'
             : '';
           return '<div class="w-full shrink-0 relative">' + imgHtml +
             '<div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent flex flex-col justify-end p-5 sm:p-7">' +
@@ -2116,6 +2217,7 @@
         }
         document.getElementById("heroSliderWrap").classList.add("hidden");
         status.textContent = "All hero slides hidden.";
+        await loadAdminSlidesList();
       };
 
       function checkAdminHash() {
@@ -2137,13 +2239,17 @@
         e.preventDefault();
         const btn = document.getElementById("annSubmitBtn");
         const status = document.getElementById("annStatusMsg");
+        const editId = document.getElementById("annEditId").value.trim();
         const title = document.getElementById("annTitleInput").value.trim();
         const link = document.getElementById("annLinkInput").value.trim();
         const fileInput = document.getElementById("annImageInput");
 
-        btn.disabled = true; btn.textContent = "Publishing..."; status.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = editId ? "Saving..." : "Publishing...";
+        status.classList.add("hidden");
+
         try {
-          let imageUrl = null;
+          let imageUrl = undefined;
           if (fileInput.files && fileInput.files[0]) {
             const file = fileInput.files[0];
             const ext = file.name.split(".").pop();
@@ -2156,23 +2262,33 @@
             imageUrl = pub.publicUrl;
           }
 
-          const { error: insertErr } = await sb.from("vediit_announcements").insert({
-            title,
-            image_url: imageUrl,
-            link_url: link || null,
-            is_active: true
-          });
-          if (insertErr) throw insertErr;
+          if (editId) {
+            const payload = { title, link_url: link || null };
+            if (imageUrl !== undefined) payload.image_url = imageUrl;
+            const { error: updateErr } = await sb.from("vediit_announcements").update(payload).eq("id", editId);
+            if (updateErr) throw updateErr;
+            status.textContent = "Slide updated!";
+          } else {
+            const { error: insertErr } = await sb.from("vediit_announcements").insert({
+              title,
+              image_url: imageUrl || null,
+              link_url: link || null,
+              is_active: true
+            });
+            if (insertErr) throw insertErr;
+            status.textContent = "Slide added to Hero carousel!";
+          }
 
-          status.textContent = "Slide added to Hero carousel!";
           status.className = "text-[11px] font-semibold text-emerald-600";
-          e.target.reset();
+          cancelSlideEdit();
+          await loadAdminSlidesList();
           await loadHeroSlides();
         } catch (err) {
           status.textContent = "Error: " + (err.message || err);
           status.className = "text-[11px] font-semibold text-red-600";
         } finally {
-          btn.disabled = false; btn.textContent = "Add Slide";
+          btn.disabled = false;
+          btn.textContent = document.getElementById("annEditId").value ? "Save Changes" : "Add Slide";
         }
       });
 
