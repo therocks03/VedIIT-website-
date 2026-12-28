@@ -1919,7 +1919,7 @@
     })();
   </script>
   <!-- Quick Announcement Uploader (Protected by Supabase Auth via #admin) -->
-  <div id="supaAnnouncementPanel" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[99999] w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 text-slate-800">
+  <div id="supaAnnouncementPanel" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[99999] w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border-2 border-saffron-500 p-5 text-slate-800">
     <div class="flex items-center justify-between mb-3">
       <h3 class="font-display font-bold text-sm text-navy-900">VedIIT Admin — Daily Banner</h3>
       <button onclick="document.getElementById('supaAnnouncementPanel').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
@@ -2139,6 +2139,21 @@
 
       syncAuthUI();
       loadLatestAnnouncement();
+    })();
+  </script>
+  <!-- Guaranteed #admin Opener -->
+  <script id="force-admin-opener">
+    (function() {
+      function showBannerAdmin() {
+        var panel = document.getElementById("supaAnnouncementPanel");
+        if (panel && window.location.hash === "#admin") {
+          panel.style.display = "block";
+          panel.classList.remove("hidden");
+        }
+      }
+      window.addEventListener("hashchange", showBannerAdmin);
+      window.addEventListener("DOMContentLoaded", showBannerAdmin);
+      showBannerAdmin();
     })();
   </script>
 </body>
