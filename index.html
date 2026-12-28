@@ -1970,6 +1970,7 @@
         <div>
           <label class="block font-semibold text-slate-600 mb-1">Slide Image <span id="annImageHint" class="font-normal text-slate-400">(recommended wide banner)</span></label>
           <input id="annImageInput" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-navy-900 file:text-white file:font-semibold hover:file:bg-navy-800" />
+          <label class="flex items-center gap-1.5 mt-1.5 text-[11px] text-slate-600 cursor-pointer"><input id="annForceAutoGen" type="checkbox" class="rounded" /> Auto-generate a new branded banner from headline (replaces current image)</label>
         </div>
         <div>
           <label class="block font-semibold text-slate-600 mb-1">Button Link (optional)</label>
@@ -2136,6 +2137,7 @@
         document.getElementById("annTitleInput").value = s.title || "";
         document.getElementById("annLinkInput").value = s.link_url || "";
         document.getElementById("annImageInput").value = "";
+        var fg = document.getElementById("annForceAutoGen"); if (fg) fg.checked = false;
         document.getElementById("annImageHint").textContent = "(leave empty to keep current image)";
         document.getElementById("annSubmitBtn").textContent = "Save Changes";
         document.getElementById("annCancelEditBtn").classList.remove("hidden");
