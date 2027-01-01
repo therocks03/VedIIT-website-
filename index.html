@@ -253,6 +253,14 @@
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F8D6QH2N3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9F8D6QH2N3');
+  </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white">
   <div id="scrollProgress"></div>
@@ -2720,6 +2728,43 @@
             }, 4000);
           }
         } catch (_) {}
+      });
+    })();
+  </script>
+  <!-- GA4 Conversion Event Tracking (Anonymous Events Only) -->
+  <script id="vediit-ga-events">
+    (function() {
+      function track(name, params) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", name, params || {});
+        }
+      }
+
+      document.addEventListener("click", function(e) {
+        var link = e.target.closest("a");
+        if (!link || !link.href) return;
+        if (link.href.includes("wa.me/")) {
+          track("whatsapp_click", { link_url: link.href.split("?")[0] });
+        } else if (link.href.startsWith("tel:")) {
+          track("phone_call_click");
+        } else if (link.href.includes("instagram.com") || link.href.includes("youtube.com") || link.href.includes("t.me/") || link.href.includes("linkedin.com")) {
+          track("social_click", { platform: link.href });
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", function() {
+        var sipForm = document.getElementById("sipProposalForm");
+        if (sipForm) {
+          sipForm.addEventListener("submit", function() {
+            track("sip_proposal_submit");
+          });
+        }
+        var chatForm = document.getElementById("vediitChatForm");
+        if (chatForm) {
+          chatForm.addEventListener("submit", function() {
+            track("chatbot_step_submit");
+          });
+        }
       });
     })();
   </script>
