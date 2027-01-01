@@ -2680,7 +2680,7 @@
         const win = document.getElementById("vediitChatWindow");
         if (!win) return;
         const willOpen = win.classList.contains("hidden");
-        win.classList.toggle("hidden");
+        win.classList.toggle("hidden"); if (!willOpen) { try { sessionStorage.setItem("vediit_chat_closed", "1"); } catch (_) {} }
         if (willOpen && getMsgs() && !getMsgs().children.length) {
           askProgram();
         }
@@ -2709,6 +2709,17 @@
             finishChat();
           }
         });
+              // Auto-open chatbot once per browser session after 4 seconds (skip on #admin)
+        try {
+          if (window.location.hash !== "#admin" && !sessionStorage.getItem("vediit_chat_closed")) {
+            setTimeout(function() {
+              var w = document.getElementById("vediitChatWindow");
+              if (w && w.classList.contains("hidden") && window.location.hash !== "#admin") {
+                window.toggleVediitChat();
+              }
+            }, 4000);
+          }
+        } catch (_) {}
       });
     })();
   </script>
