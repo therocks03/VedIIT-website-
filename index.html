@@ -27,7 +27,8 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -252,7 +253,7 @@
       animation: fadeInUp 0.8s ease-out both;
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9F8D6QH2N3"></script>
   <script>
@@ -359,7 +360,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Official VedIIT Logo -->
       <a href="#" class="flex items-center gap-2.5 group shrink-0" aria-label="VedIIT Home">
-        <img
+        <img fetchpriority="high"
           src="logo.png"
           alt="VedIIT — Learn, Prepare, Excel"
           class="h-10 w-auto object-contain"
@@ -399,7 +400,7 @@
 
   <!-- Full-size Poster Lightbox -->
   <div id="announcementLightbox" class="hidden fixed inset-0 z-[9998] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
-    <img id="lightboxImg" src="" alt="VedIIT Flyer" class="max-h-[90vh] max-w-full rounded-xl shadow-2xl border border-white/20" />
+    <img loading="lazy" decoding="async" id="lightboxImg" src="" alt="VedIIT Flyer" class="max-h-[90vh] max-w-full rounded-xl shadow-2xl border border-white/20" />
   </div>
 
   <!-- Hero Section + Instant Lead Capture Card -->
@@ -811,7 +812,7 @@
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-4">
                   <div class="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-amber-400/80 overflow-hidden shrink-0 portrait-ring relative flex items-center justify-center">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="kedar.jpeg"
                       alt="Kedar Kholiya Sir - Chemistry Faculty (IIT Kanpur)"
                       class="w-full h-full object-cover object-top"
@@ -875,7 +876,7 @@
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-4">
                   <div class="w-20 h-20 rounded-2xl bg-white border-2 border-emerald-400/80 overflow-hidden shrink-0 portrait-ring relative flex items-center justify-center">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="hardik gupta.jpeg"
                       alt="Hardik Gupta Sir - Physics Faculty (IIT Patna)"
                       class="w-full h-full object-cover object-top"
@@ -939,7 +940,7 @@
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-4">
                   <div class="w-20 h-20 rounded-2xl bg-white border-2 border-saffron-400/80 overflow-hidden shrink-0 portrait-ring relative flex items-center justify-center">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="anshul tailor.jpeg"
                       alt="Anshul Tailor Sir - Mathematics Faculty (IIT Delhi)"
                       class="w-full h-full object-cover object-top"
@@ -1486,7 +1487,7 @@
         <div class="lg:col-span-5 space-y-6">
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
             <div class="bg-white rounded-xl px-3 py-2 shadow-sm inline-flex items-center justify-center shrink-0">
-              <img
+              <img loading="lazy" decoding="async"
                 src="logo.png"
                 alt="VedIIT Logo"
                 class="h-10 w-auto object-contain"
@@ -2280,7 +2281,7 @@
             ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">Live</span>'
             : '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">Hidden</span>';
           const thumb = s.image_url
-            ? '<img src="' + esc(s.image_url) + '" class="w-10 h-10 rounded object-cover shrink-0 border border-slate-200" />'
+            ? '<img loading="lazy" decoding="async" src="' + esc(s.image_url) + '" class="w-10 h-10 rounded object-cover shrink-0 border border-slate-200" />'
             : '<div class="w-10 h-10 rounded bg-navy-900 shrink-0"></div>';
           return '<div class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200">' +
             thumb +
@@ -2353,7 +2354,7 @@
         track.innerHTML = data.map((ann) => {
           const safeTitle = esc(ann.title);
           const imgHtml = ann.image_url
-            ? '<img src="' + esc(ann.image_url) + '" alt="' + safeTitle + '" class="w-full h-44 sm:h-60 object-cover" />'
+            ? '<img loading="lazy" decoding="async" src="' + esc(ann.image_url) + '" alt="' + safeTitle + '" class="w-full h-44 sm:h-60 object-cover" />'
             : '<div class="w-full h-36 sm:h-48 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900"></div>';
           const btnHtml = ann.link_url
             ? '<a href="' + esc(ann.link_url) + '" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex px-3.5 py-1.5 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold transition">View Details &rarr;</a>'
