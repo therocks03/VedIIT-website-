@@ -27,7 +27,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -289,13 +289,25 @@
   <style>
     html, body { max-width: 100%; overflow-x: hidden; }
     img { max-width: 100%; height: auto; }
+    .grid.grid-cols-1.sm\:grid-cols-3.gap-3\.5.pt-2 {
+      min-height: 220px;
+      contain: layout;
+    }
+    @media (min-width: 640px) {
+      .grid.grid-cols-1.sm\:grid-cols-3.gap-3\.5.pt-2 {
+        min-height: 92px;
+      }
+    }
+    .max-w-7xl.mx-auto.px-4.sm\:px-6.lg\:px-8.relative.z-10 {
+      contain: layout;
+    }
     #announcement-slider, .hero-slider, [id*="slider"], [id*="announcement"] {
       min-height: 112px;
       contain: layout;
     }
     @media (max-width: 640px) {
       #announcement-slider, .hero-slider, [id*="slider"], [id*="announcement"] {
-        min-height: 128px;
+        min-height: 132px;
       }
     }
   </style>
