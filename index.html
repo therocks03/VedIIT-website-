@@ -285,6 +285,20 @@
     ]
   }
   </script>
+  <!-- Mobile CLS & Responsiveness Fix -->
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; }
+    #announcement-slider, .hero-slider, [id*="slider"], [id*="announcement"] {
+      min-height: 112px;
+      contain: layout;
+    }
+    @media (max-width: 640px) {
+      #announcement-slider, .hero-slider, [id*="slider"], [id*="announcement"] {
+        min-height: 128px;
+      }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-saffron-500 selection:text-white">
   <div id="scrollProgress"></div>
@@ -357,7 +371,7 @@
   </div>
 
   <!-- Hero Section + Instant Lead Capture Card -->
-  <section class="bg-navy-900 hero-grid text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
+  <main><section class="bg-navy-900 hero-grid text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
   <!-- Hero 3-Slide Announcement Carousel (Powered by Supabase) -->
   <div id="heroSliderWrap" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
     <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-950/90 shadow-2xl">
@@ -577,7 +591,7 @@
   </section>
 
   <!-- Academic Programs Section -->
-  <section id="programs" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
+  <main><section id="programs" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Structured Offline Classroom Courses</span>
@@ -745,7 +759,7 @@
   </section>
 
   <!-- Expert Faculty Team -->
-  <section id="faculty" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
+  <main><section id="faculty" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Magnitude Academy Core Mentors</span>
@@ -954,7 +968,7 @@
   </section>
 
   <!-- Past Results & IIT Selections Section -->
-  <section id="results" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
+  <main><section id="results" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
@@ -1172,7 +1186,7 @@
     </div>
   </section>
     <!-- Dynamic 6-Photo Showcase: Campus & Learning Environment -->
-  <section id="campus-gallery" class="py-12 sm:py-16 bg-navy-950 text-white border-y border-white/10">
+  <main><section id="campus-gallery" class="py-12 sm:py-16 bg-navy-950 text-white border-y border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 anim-fade-up">
         <div>
@@ -1269,7 +1283,7 @@
   </section>
 
   <!-- Teaching Methodology Section -->
-  <section id="methodology" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
+  <main><section id="methodology" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">The VedIIT Offline Advantage</span>
@@ -1310,7 +1324,7 @@
   </section>
 
   <!-- Student & Parent Testimonials Section -->
-  <section id="testimonials" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
+  <main><section id="testimonials" class="py-12 sm:py-16 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-saffron-600">Parent &amp; Student Voices</span>
@@ -1372,7 +1386,7 @@
   </section>
 
   <!-- Final CTA Banner -->
-  <section class="py-14 bg-navy-900 text-white">
+  <main><section class="py-14 bg-navy-900 text-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
       <h2 class="font-display font-extrabold text-2xl sm:text-4xl">
         Experience an Offline Classroom Demo Before You Decide
@@ -1401,7 +1415,7 @@
   </section>
   <!-- Clean Student-Facing Footer with Official VedIIT Logo & Large Interactive Google Map Card -->
     <!-- School Integrated Program (SIP) Section -->
-  <section id="sip" class="py-16 bg-slate-50 border-y border-slate-200">
+  <main><section id="sip" class="py-16 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-navy-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div class="max-w-2xl">
@@ -1558,7 +1572,7 @@
     <!-- VedIIT Official Social Media Bar -->
     <!-- Dedicated Program Pages (Internal SEO Links) -->
     <!-- Magnitude Academy Cross-Link (Online CBT & PYQ Vault) -->
-  <section id="magnitude-online-prep" class="bg-gradient-to-r from-[#0A192F] to-[#132C4E] border-t border-white/10 py-8 px-4 text-white">
+  <main><section id="magnitude-online-prep" class="bg-gradient-to-r from-[#0A192F] to-[#132C4E] border-t border-white/10 py-8 px-4 text-white">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="text-center md:text-left">
         <p class="text-[11px] font-bold uppercase tracking-wider text-saffron-400">Powered by Magnitude Academy</p>
@@ -1611,6 +1625,7 @@
     </div>
   </div>
 </footer>
+</main>
 
   <!-- ===================================================================== -->
   <!-- PRIVATE ADMIN / GOOGLE SHEETS LEAD MANAGER MODAL (Hidden from Public) -->
