@@ -2489,5 +2489,228 @@
       });
     })();
   </script>
+  <!-- VedIIT Lead Generation Chatbot Widget -->
+  <div id="vediitChatbotRoot" class="fixed bottom-5 left-5 z-[9990] font-sans text-slate-800">
+    <!-- Floating Toggle Button -->
+    <button id="vediitChatToggle" type="button" onclick="toggleVediitChat()" aria-label="Open VedIIT Assistant" class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-white shadow-2xl border-2 border-saffron-500 transition transform hover:scale-105">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+      </span>
+      <span class="text-xs font-bold tracking-wide">Ask VedIIT</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div id="vediitChatWindow" class="hidden mb-3 w-[90vw] max-w-[330px] rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="bg-navy-900 px-4 py-3 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-saffron-600 flex items-center justify-center font-display font-extrabold text-xs">V</div>
+          <div>
+            <p class="font-display font-bold text-xs leading-tight">VedIIT Admission Assistant</p>
+            <p class="text-[10px] text-emerald-300">Online &bull; Replies in seconds</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetVediitChat()" title="Restart chat" class="text-slate-300 hover:text-white text-xs px-1">&#8635;</button>
+          <button type="button" onclick="toggleVediitChat()" aria-label="Close chat" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="vediitChatMessages" class="p-3 space-y-2.5 h-64 overflow-y-auto bg-slate-50 text-xs"></div>
+
+      <!-- Quick Replies / Input Area -->
+      <div id="vediitChatControls" class="p-3 bg-white border-t border-slate-200 space-y-2">
+        <div id="vediitQuickReplies" class="flex flex-wrap gap-1.5"></div>
+        <form id="vediitChatForm" class="hidden flex items-center gap-2">
+          <input id="vediitChatInput" type="text" required placeholder="Type your answer..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-saffron-500" />
+          <button type="submit" class="px-3 py-2 rounded-lg bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold transition">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script id="vediit-chatbot-script">
+    (function() {
+      const CHAT_WEBHOOK_URL = "";
+      const WA_NUMBER = "919024233390";
+
+      const state = {
+        step: "program",
+        program: "",
+        classLevel: "",
+        name: "",
+        phone: ""
+      };
+
+      function getMsgs() { return document.getElementById("vediitChatMessages"); }
+      function getQuick() { return document.getElementById("vediitQuickReplies"); }
+      function getForm() { return document.getElementById("vediitChatForm"); }
+      function getInput() { return document.getElementById("vediitChatInput"); }
+
+      function addBubble(text, sender) {
+        const box = getMsgs();
+        if (!box) return;
+        const wrap = document.createElement("div");
+        wrap.className = sender === "user" ? "flex justify-end" : "flex justify-start";
+        const bubble = document.createElement("div");
+        bubble.className = sender === "user"
+          ? "max-w-[82%] px-3 py-2 rounded-2xl rounded-br-sm bg-navy-900 text-white leading-relaxed"
+          : "max-w-[86%] px-3 py-2 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 shadow-sm leading-relaxed";
+        bubble.innerHTML = text;
+        wrap.appendChild(bubble);
+        box.appendChild(wrap);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function setQuickOptions(options, onSelect) {
+        const qr = getQuick();
+        const form = getForm();
+        if (!qr || !form) return;
+        qr.innerHTML = "";
+        form.classList.add("hidden");
+        options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "px-2.5 py-1.5 rounded-full bg-saffron-50 hover:bg-saffron-600 text-saffron-700 hover:text-white border border-saffron-200 text-[11px] font-semibold transition";
+          btn.textContent = opt;
+          btn.onclick = () => {
+            qr.innerHTML = "";
+            onSelect(opt);
+          };
+          qr.appendChild(btn);
+        });
+      }
+
+      function showTextInput(placeholder, type) {
+        const qr = getQuick();
+        const form = getForm();
+        const input = getInput();
+        if (!qr || !form || !input) return;
+        qr.innerHTML = "";
+        input.type = type || "text";
+        input.value = "";
+        input.placeholder = placeholder;
+        form.classList.remove("hidden");
+        setTimeout(() => input.focus(), 80);
+      }
+
+      function askProgram() {
+        state.step = "program";
+        addBubble("Hi! Welcome to <b>VedIIT, Pratap Nagar (Jaipur)</b>. Which program are you interested in?", "bot");
+        setQuickOptions(
+          ["JEE Main / Advanced", "CBSE Boards (IX–XII)", "Marks / Rank Booster", "School SIP Tie-Up"],
+          (choice) => {
+            state.program = choice;
+            addBubble(choice, "user");
+            if (choice === "School SIP Tie-Up") {
+              state.classLevel = "School Partnership (IX–XII)";
+              askName("Please enter the <b>School Name</b> or contact person's name:");
+            } else {
+              askClass();
+            }
+          }
+        );
+      }
+
+      function askClass() {
+        state.step = "class";
+        addBubble("Great choice! Which class is the student currently in?", "bot");
+        setQuickOptions(["Class IX", "Class X", "Class XI", "Class XII / Dropper"], (choice) => {
+          state.classLevel = choice;
+          addBubble(choice, "user");
+          askName("What is the <b>student's name</b>?");
+        });
+      }
+
+      function askName(promptText) {
+        state.step = "name";
+        addBubble(promptText, "bot");
+        showTextInput("Enter name...", "text");
+      }
+
+      function askPhone() {
+        state.step = "phone";
+        addBubble("Thanks, <b>" + state.name.replace(/</g, "&lt;") + "</b>! Please share your <b>WhatsApp / phone number</b> so our IITian faculty team can share batch timings & fee details:", "bot");
+        showTextInput("10-digit mobile number", "tel");
+      }
+
+      async function finishChat() {
+        state.step = "done";
+        getForm().classList.add("hidden");
+        addBubble("Got it! Saving your enquiry...", "bot");
+
+        const webhookUrl = CHAT_WEBHOOK_URL || localStorage.getItem("vediit_sheet_webhook") || localStorage.getItem("vediitWebhookUrl") || "";
+        if (webhookUrl && webhookUrl.startsWith("https://script.google.com/")) {
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: state.name,
+                phone: state.phone,
+                className: state.classLevel,
+                program: state.program,
+                school: "Website Chatbot",
+                source: "vediit.com chatbot"
+              })
+            });
+          } catch (_) {}
+        }
+
+        const waMsg =
+          "Hello VedIIT, I enquired via the website chatbot.\n" +
+          "Program: " + state.program + "\n" +
+          "Class: " + state.classLevel + "\n" +
+          "Name: " + state.name + "\n" +
+          "Phone: " + state.phone;
+
+        const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
+
+        addBubble(
+          "Thank you! Our team at <b>60/05 Gulab Vihar, Pratap Nagar</b> will contact you shortly.<br/>" +
+          '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">Continue on WhatsApp &rarr;</a>',
+          "bot"
+        );
+      }
+
+      window.toggleVediitChat = function() {
+        const win = document.getElementById("vediitChatWindow");
+        if (!win) return;
+        const willOpen = win.classList.contains("hidden");
+        win.classList.toggle("hidden");
+        if (willOpen && getMsgs() && !getMsgs().children.length) {
+          askProgram();
+        }
+      };
+
+      window.resetVediitChat = function() {
+        const box = getMsgs();
+        if (box) box.innerHTML = "";
+        state.program = ""; state.classLevel = ""; state.name = ""; state.phone = "";
+        askProgram();
+      };
+
+      document.addEventListener("DOMContentLoaded", function() {
+        const form = getForm();
+        if (!form) return;
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const val = (getInput().value || "").trim();
+          if (!val) return;
+          addBubble(val.replace(/</g, "&lt;"), "user");
+          if (state.step === "name") {
+            state.name = val;
+            askPhone();
+          } else if (state.step === "phone") {
+            state.phone = val;
+            finishChat();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
